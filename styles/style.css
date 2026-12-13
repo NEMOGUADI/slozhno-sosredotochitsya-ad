@@ -3,7 +3,7 @@
   font-family: "IBM Plex Mono", monospace;
   font-size: 18px;
   line-height: 1.3;
-  background-color: var(--background);
+  background: var(--background) var(--background-image) center / cover no-repeat fixed;
 }
 
 .header,
@@ -17,7 +17,7 @@
 
 .header {
   grid-template-rows: 1fr min-content 1fr;
-  background: var(--background-image) center / cover no-repeat fixed;
+  background: var(--background-image) center / cover no-repeat;
 }
 
 .decorated-zone::before,
@@ -125,6 +125,7 @@
   display: grid;
   gap: var(--section-gap);
   padding: var(--content-edge) var(--edge);
+  background-color: var(--background);
 }
 
 .section,
@@ -175,6 +176,7 @@
 
 .footer {
   place-items: center;
+  background-color: var(--background);
 }
 
 .footer__title {
@@ -196,11 +198,7 @@
   }
 
   .section_split {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .section_split .section__articles {
-    grid-column: span 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   .section_factors .section__title {
@@ -231,6 +229,19 @@
 }
 
 @media (width >= 1024px) {
+  .header__title,
+  .footer__title {
+    --display-shadow: var(--desktop-title-shadow);
+  }
+
+  .section_split {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section_split .section__articles {
+    grid-column: span 2;
+  }
+
   .header__theme-menu {
     align-self: start;
     justify-self: center;
