@@ -1,4 +1,27 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  --background: #000028;
+  --background-image: url("../images/cover-image-dark.png");
+  --text: #f1b2ce;
+  --heading: #ff0070;
+  --accent: #ff0070;
+  --decoration-text: #000028;
+  --control: #ff0070;
+  --control-hover: #ff007066;
+  --display-title: #db00ff;
+  --display-shadow: #ff0070;
+  --rec-display: flex;
+  --edge: 10px;
+  --section-gap: 50px;
+  --content-edge: 40px;
+  --display-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+}
+
+@media (width >= 768px) {
+  :root {
+    --edge: 20px;
+    --section-gap: 80px;
+    --content-edge: 60px;
+    --display-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
